@@ -3,7 +3,7 @@
 
 **Status:** Em desenvolvimento  
 **Periodo:** 07/12/2026 a 05/01/2027  
-**Equipe:** Yasmin Bastista e Guilherme Verrone
+**Equipe:** Yasmin Batista e Guilherme Verrone
 
 ---
 
@@ -68,7 +68,7 @@ A arquitetura sera baseada em quatro servicos independentes, com separacao de re
 ## 7. Equipe
 
 - **Guilherme Verrone:** PM / Tech Lead.
-- **Yasmin Bastista:** Engenharia.
+- **Yasmin Batista:** Engenharia.
 
 O desenvolvimento sera realizado em equipe, com divisao de responsabilidades, revisao de codigo e colaboracao por meio de Pull Requests.
 

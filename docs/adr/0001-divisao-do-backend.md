@@ -3,7 +3,7 @@
 **Status:** Proposto  
 **Data:** 08/12/2026  
 **Decisor:** Guilherme Verrone  
-**Revisao:** Yasmin Bastista
+**Revisao:** Yasmin Batista
 
 ## 1. Contexto
 
