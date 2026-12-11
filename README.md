@@ -13,4 +13,4 @@ Em breve (M0).
 
 ## Time
 
-Guilherme Verron (PM / Tech Lead) · Yasmin Bastista (Engenharia)
+Guilherme Verrone (PM / Tech Lead) · Yasmin Bastista (Engenharia)
