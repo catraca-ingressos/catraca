@@ -1,0 +1,21 @@
+
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar a estrutura do repositorio
+        run: |
+          test -f README.md
+          test -f global.json
+          test -d docs/adr
+          echo "Base ok. Build e testes .NET entram no M0."

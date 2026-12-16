@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Catalogo/">
+    <Project Path="src/Services/Catalogo/Catalogo.Api/Catalogo.Api.csproj" />
+    <Project Path="src/Services/Catalogo/Catalogo.Application/Catalogo.Application.csproj" />
+    <Project Path="src/Services/Catalogo/Catalogo.Domain/Catalogo.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Fila/">
+    <Project Path="src/Services/Fila/Fila.Api/Fila.Api.csproj" />
+    <Project Path="src/Services/Fila/Fila.Application/Fila.Application.csproj" />
+    <Project Path="src/Services/Fila/Fila.Domain/Fila.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Pagamento/">
+    <Project Path="src/Services/Pagamento/Pagamento.Api/Pagamento.Api.csproj" />
+    <Project Path="src/Services/Pagamento/Pagamento.Application/Pagamento.Application.csproj" />
+    <Project Path="src/Services/Pagamento/Pagamento.Domain/Pagamento.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Reservas/">
+    <Project Path="src/Services/Reservas/Reservas.Api/Reservas.Api.csproj" />
+    <Project Path="src/Services/Reservas/Reservas.Application/Reservas.Application.csproj" />
+    <Project Path="src/Services/Reservas/Reservas.Domain/Reservas.Domain.csproj" />
+  </Folder>
+</Solution>
