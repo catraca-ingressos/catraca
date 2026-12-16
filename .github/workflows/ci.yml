@@ -6,9 +6,12 @@ on:
   push:
     branches: [main]
 
+# Sem filtro de paths: roda em todo PR, inclusive nos que so mexem em docs,
+# para o check obrigatorio "ci" sempre existir.
 jobs:
   ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@v4
@@ -27,8 +30,13 @@ jobs:
       - name: Restaurar pacotes
         run: dotnet restore Catraca.slnx
 
+      - name: Formatacao
+        run: dotnet format Catraca.slnx --no-restore --verify-no-changes
+
       - name: Build
         run: dotnet build Catraca.slnx --no-restore --configuration Release
 
+      # Inclui os testes de integracao: o Testcontainers sobe Postgres, Redis e
+      # Kafka usando o Docker que ja vem no runner do GitHub.
       - name: Testes
         run: dotnet test Catraca.slnx --no-build --configuration Release

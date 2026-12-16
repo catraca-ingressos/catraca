@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Text.Json;
+
 using BuildingBlocks.Observabilidade;
+
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Logging.Console;
