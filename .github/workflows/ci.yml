@@ -18,4 +18,17 @@ jobs:
           test -f README.md
           test -f global.json
           test -d docs/adr
-          echo "Base ok. Build e testes .NET entram no M0."
+
+      - name: Instalar o .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restaurar pacotes
+        run: dotnet restore Catraca.slnx
+
+      - name: Build
+        run: dotnet build Catraca.slnx --no-restore --configuration Release
+
+      - name: Testes
+        run: dotnet test Catraca.slnx --no-build --configuration Release
