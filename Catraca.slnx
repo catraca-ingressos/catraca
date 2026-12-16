@@ -1,5 +1,9 @@
 <Solution>
   <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/BuildingBlocks/BuildingBlocks.csproj" />
+    <Project Path="src/BuildingBlocks/Contracts/Contracts.csproj" />
+  </Folder>
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/Catalogo/">
     <Project Path="src/Services/Catalogo/Catalogo.Api/Catalogo.Api.csproj" />
@@ -20,5 +24,8 @@
     <Project Path="src/Services/Reservas/Reservas.Api/Reservas.Api.csproj" />
     <Project Path="src/Services/Reservas/Reservas.Application/Reservas.Application.csproj" />
     <Project Path="src/Services/Reservas/Reservas.Domain/Reservas.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArchitectureTests/ArchitectureTests.csproj" />
   </Folder>
 </Solution>
