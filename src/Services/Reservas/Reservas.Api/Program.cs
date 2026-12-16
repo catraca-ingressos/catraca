@@ -1,4 +1,5 @@
 using System.Text.Json;
+
 using BuildingBlocks.Observabilidade;
 
 var builder = WebApplication.CreateBuilder(args);
