@@ -1,4 +1,8 @@
+using BuildingBlocks.Observabilidade;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddObservabilidade();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -13,6 +17,13 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Alvo do diagnostico de trace distribuido (ver /diagnostico/catalogo no Reservas).
+app.MapGet("/ping", (ILogger<Program> logger) =>
+{
+    logger.LogInformation("Ping recebido no Catalogo");
+    return Results.Ok(new { servico = "catalogo", status = "ok" });
+});
 
 var summaries = new[]
 {

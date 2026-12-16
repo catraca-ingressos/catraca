@@ -4,3 +4,8 @@ GET {{Reservas.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+GET {{Reservas.Api_HostAddress}}/diagnostico/catalogo
+Accept: application/json
+
+###

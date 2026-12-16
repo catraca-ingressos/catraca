@@ -1,8 +1,20 @@
+using System.Text.Json;
+using BuildingBlocks.Observabilidade;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddObservabilidade();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddHttpClient("catalogo", client =>
+{
+    var url = builder.Configuration["Servicos:Catalogo"]
+        ?? throw new InvalidOperationException("Configuracao 'Servicos:Catalogo' nao encontrada.");
+    client.BaseAddress = new Uri(url);
+});
 
 var app = builder.Build();
 
@@ -13,6 +25,14 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Diagnostico de trace distribuido: Reservas -> Catalogo deve aparecer como um unico trace.
+app.MapGet("/diagnostico/catalogo", async (IHttpClientFactory httpClientFactory, ILogger<Program> logger, CancellationToken ct) =>
+{
+    logger.LogInformation("Chamando o Catalogo para diagnostico de trace");
+    var catalogo = await httpClientFactory.CreateClient("catalogo").GetFromJsonAsync<JsonElement>("/ping", ct);
+    return Results.Ok(new { servico = "reservas", status = "ok", catalogo });
+});
 
 var summaries = new[]
 {

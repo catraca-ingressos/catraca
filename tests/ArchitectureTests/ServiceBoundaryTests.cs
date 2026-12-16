@@ -41,19 +41,11 @@ public class ServiceBoundaryTests
     }
 
     private static IEnumerable<string> ProjectsOf(string service) =>
-        Directory.GetFiles(Path.Combine(RepoRoot(), "src", "Services", service), "*.csproj", SearchOption.AllDirectories);
+        Directory.GetFiles(Path.Combine(Repositorio.Raiz(), "src", "Services", service), "*.csproj", SearchOption.AllDirectories);
 
     private static IEnumerable<string> ProjectReferencesOf(string csproj) =>
         XDocument.Load(csproj)
             .Descendants("ProjectReference")
             .Select(e => (string?)e.Attribute("Include") ?? "")
             .Select(path => Path.GetFileNameWithoutExtension(path.Replace('\\', '/')));
-
-    private static string RepoRoot()
-    {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Catraca.slnx")))
-            dir = dir.Parent;
-        return dir?.FullName ?? throw new InvalidOperationException("Catraca.slnx nao encontrado.");
-    }
 }
