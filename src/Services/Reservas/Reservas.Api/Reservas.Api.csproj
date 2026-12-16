@@ -6,6 +6,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Reservas.Application\Reservas.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj" />
   </ItemGroup>
 
 </Project>

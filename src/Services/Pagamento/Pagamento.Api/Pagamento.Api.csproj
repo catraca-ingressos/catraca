@@ -6,6 +6,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Pagamento.Application\Pagamento.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj" />
   </ItemGroup>
 
 </Project>

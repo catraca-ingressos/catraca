@@ -1,4 +1,8 @@
+using BuildingBlocks.Observabilidade;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddObservabilidade();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
