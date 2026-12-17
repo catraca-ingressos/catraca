@@ -1,5 +1,6 @@
 using BuildingBlocks.Observabilidade;
 
+using Catalogo.Api.Endpoints;
 using Catalogo.Api.Persistence;
 
 using Npgsql;
@@ -10,6 +11,8 @@ builder.AddObservabilidade();
 
 builder.Services.AddSingleton(NpgsqlDataSource.Create(builder.Configuration.GetConnectionString("Postgres")!));
 builder.Services.AddTransient<CatalogSeeder>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<EventReader>();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -29,6 +32,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.MapEventEndpoints();
 
 // Alvo do diagnostico de trace distribuido (ver /diagnostico/catalogo no Reservas).
 app.MapGet("/ping", (ILogger<Program> logger) =>
@@ -62,3 +67,4 @@ record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }
+public partial class Program;
