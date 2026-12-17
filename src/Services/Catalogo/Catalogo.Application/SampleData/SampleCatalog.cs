@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+
 using Catalogo.Domain;
 
 namespace Catalogo.Application.SampleData;

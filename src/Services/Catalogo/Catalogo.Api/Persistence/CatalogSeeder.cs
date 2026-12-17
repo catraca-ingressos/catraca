@@ -1,4 +1,5 @@
 using Catalogo.Application.SampleData;
+
 using Npgsql;
 
 namespace Catalogo.Api.Persistence;

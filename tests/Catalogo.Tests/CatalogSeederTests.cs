@@ -1,6 +1,9 @@
 using Catalogo.Api.Persistence;
+
 using Microsoft.Extensions.Logging.Abstractions;
+
 using Npgsql;
+
 using Testcontainers.PostgreSql;
 
 namespace Catalogo.Tests;

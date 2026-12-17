@@ -1,5 +1,7 @@
 using BuildingBlocks.Observabilidade;
+
 using Catalogo.Api.Persistence;
+
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
