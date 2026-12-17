@@ -1,14 +1,24 @@
 using BuildingBlocks.Observabilidade;
+using Catalogo.Api.Persistence;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddObservabilidade();
+
+builder.Services.AddSingleton(NpgsqlDataSource.Create(builder.Configuration.GetConnectionString("Postgres")!));
+builder.Services.AddTransient<CatalogSeeder>();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    await app.Services.CreateScope().ServiceProvider.GetRequiredService<CatalogSeeder>().SeedAsync(CancellationToken.None);
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
