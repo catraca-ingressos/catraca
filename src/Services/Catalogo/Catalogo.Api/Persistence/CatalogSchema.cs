@@ -1,0 +1,26 @@
+namespace Catalogo.Api.Persistence;
+
+public static class CatalogSchema
+{
+    public const string CreateTablesSql = """
+        create table if not exists events (
+            id uuid primary key,
+            name text not null,
+            venue text not null,
+            starts_at timestamptz not null
+        );
+        create table if not exists sectors (
+            id uuid primary key,
+            event_id uuid not null references events (id),
+            name text not null,
+            price_in_cents integer not null
+        );
+        create table if not exists seats (
+            id uuid primary key,
+            sector_id uuid not null references sectors (id),
+            row text not null,
+            number integer not null,
+            unique (sector_id, row, number)
+        );
+        """;
+}
