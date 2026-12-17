@@ -9,6 +9,7 @@ public static class CatalogSchema
             venue text not null,
             starts_at timestamptz not null
         );
+        create index if not exists ix_events_starts_at on events (starts_at, id);
         create table if not exists sectors (
             id uuid primary key,
             event_id uuid not null references events (id),
